@@ -10,6 +10,7 @@ quant-data: 量化数据收集、清洗和存储等功能。
      * [[MySQL|mysql]]
      * [[Redis|redis]]
      * [[HDF5|hdf5]]
+     * [[Linux|linux]]
 3. [[用户文档-API|api]]
 
 LICENSE: MIT license.
