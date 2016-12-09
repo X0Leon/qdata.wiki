@@ -8,6 +8,8 @@
 
 * Windows：用installer至少安装Server（开发用密码设置为password，自带测试数据库：world）和Workbench（GUI），client选用自带终端或者Python驱动，当然在Workbench里面可以直接做CRUD的SQL语句执行等工作。
 * Linux：（待补充）
+
+例：（查看、创建和使用数据库）
 ```
 SHOW DATABASES; -- 查看数据库
 CREATE DATABASE demo; -- 创建新的demo数据库
@@ -22,6 +24,17 @@ USE demo; -- 打开demo数据库
 * 查询：[SQL learning](https://www.sqlteaching.com/) / 
 [SQL join](https://lh4.googleusercontent.com/-RdjzcoAwBYg/UxTXWGJHgoI/AAAAAAAACrs/Gqbu6zyksgo/w852-h670/sql-joins.jpg) / [injection cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
 
+例：（创建用户、授权）
+```
+CREATE USER IF NOT EXISTS data IDENTIFIED BY 'password'; -- 用户data可在任意地方用密码'password'登陆
+CREATE USER IF NOT EXISTS data@localhost IDENTIFIED BY 'password'; -- 限制在localhost登陆
+flush privileges; -- 刷新MySQL的系统权限相关表
+GRANT ALL privileges ON stock.* TO data@'%';  -- GRANT privileges ON dbname.tablename TO 'username'@'host'
+GRANT ALL privileges ON stock.* TO data@'localhost';
+flush privileges;
+
+CREATE DATABASE IF NOT EXISTS stock;
+```
 Python库：
 
 * 使用SQL语法来操作DataFrame的库：[pandasql](https://github.com/yhat/pandasql/)
