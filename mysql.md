@@ -7,18 +7,39 @@
 ### 安装
 
 * Windows：用installer至少安装Server（开发用密码设置为password，自带测试数据库：world）和Workbench（GUI），client选用自带终端或者Python驱动，当然在Workbench里面可以直接做CRUD的SQL语句执行等工作。
-* Linux：
-
+* Linux：（待补充）
+```
+SHOW DATABASES; -- 查看数据库
+CREATE DATABASE demo; -- 创建新的demo数据库
+USE demo; -- 打开demo数据库
+```
 ### SQL语句
 
-资源：[SQL learning](https://www.sqlteaching.com/) / 
-[SQL join](https://lh4.googleusercontent.com/-RdjzcoAwBYg/UxTXWGJHgoI/AAAAAAAACrs/Gqbu6zyksgo/w852-h670/sql-joins.jpg) / 
-[Command cheatsheet](https://gist.github.com/hofmannsven/9164408) /
-[SQL cheatsheet](http://cse.unl.edu/~sscott/ShowFiles/SQL/CheatSheet/SQLCheatSheet.html) / 
-[injection cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
+资源：
 
-使用SQL语法来操作DataFrame的库：[pandasql](https://github.com/yhat/pandasql/)
+* 概览：[Command cheatsheet](https://gist.github.com/hofmannsven/9164408) /
+[SQL cheatsheet](http://cse.unl.edu/~sscott/ShowFiles/SQL/CheatSheet/SQLCheatSheet.html)
+* 查询：[SQL learning](https://www.sqlteaching.com/) / 
+[SQL join](https://lh4.googleusercontent.com/-RdjzcoAwBYg/UxTXWGJHgoI/AAAAAAAACrs/Gqbu6zyksgo/w852-h670/sql-joins.jpg) / [injection cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
 
-### 客户端/驱动
+Python库：
 
-Python定义了一套操作数据库的API接口，任何数据库要连接到Python，只需提供符合Python标准的数据库驱动即可，例如SQLite的驱动内置在Python标准库中（import sqlite3），MySQL驱动需要安装，可以选择用MySQL官方提供的[mysql-connector-python](https://github.com/mysql/mysql-connector-python)驱动，或者纯python实现的客户端[PyMySQL](https://github.com/PyMySQL/PyMySQL)等，这里我们以PyMySQL为例。
+* 使用SQL语法来操作DataFrame的库：[pandasql](https://github.com/yhat/pandasql/)
+* kennethreitz - SQL for Humans (package)：[records](https://github.com/kennethreitz/records)
+* SQL和其他存储类型（如HDF5）之间转换：pandas或者[odo](https://github.com/blaze/odo)
+
+### 客户端
+
+Python定义了一套操作数据库的API接口，任何数据库要连接到Python，只需提供符合Python标准的数据库驱动即可，例如SQLite的驱动内置在Python标准库中（import sqlite3），MySQL驱动需要安装，可以选择用MySQL官方提供的[mysql-connector-python](https://github.com/mysql/mysql-connector-python)驱动，或者纯python实现的客户端[PyMySQL](https://github.com/PyMySQL/PyMySQL)等，这里我们以PyMySQL为例：
+```
+import pymysql
+conn = pymysql.connect(host='localhost', port=3306, user='root', password='password', db='world')
+cur = conn.cursor()
+cur.execute('SELECT * FROM city')
+print(cur.description)
+cur.execute('SELECT * FROM city LIMIT 2')
+for row in cur:
+    print(row)
+cur.close()
+conn.close()
+```
