@@ -8,6 +8,7 @@ quant-data: 量化数据收集、清洗和存储等功能。
 2. [[展望规划-Roadmap|roadmap]]
 2. [[技术备忘-Cheatsheet|chearsheet]]
      * [[MySQL|mysql]]
+     * [[SQLAlchemy|sqlalchemy]]
      * [[Redis|redis]]
      * [[HDF5|hdf5]]
      * [[Linux|linux]]
