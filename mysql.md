@@ -10,7 +10,7 @@
 * Linux：（待补充）
 
 例：（查看、创建和使用数据库）
-```
+```sql
 SHOW DATABASES; -- 查看数据库
 CREATE DATABASE demo; -- 创建新的demo数据库
 USE demo; -- 打开demo数据库
@@ -25,7 +25,7 @@ USE demo; -- 打开demo数据库
 [SQL join](https://lh4.googleusercontent.com/-RdjzcoAwBYg/UxTXWGJHgoI/AAAAAAAACrs/Gqbu6zyksgo/w852-h670/sql-joins.jpg) / [injection cheatsheet](http://pentestmonkey.net/cheat-sheet/sql-injection/mysql-sql-injection-cheat-sheet)
 
 例：（创建用户、授权）
-```
+```sql
 CREATE USER IF NOT EXISTS data IDENTIFIED BY 'password'; -- 用户data可在任意地方用密码'password'登陆
 CREATE USER IF NOT EXISTS data@localhost IDENTIFIED BY 'password'; -- 限制在localhost登陆
 flush privileges; -- 刷新MySQL的系统权限相关表
@@ -44,7 +44,7 @@ Python库：
 ### 客户端
 
 Python定义了一套操作数据库的API接口，任何数据库要连接到Python，只需提供符合Python标准的数据库驱动即可，例如SQLite的驱动内置在Python标准库中（import sqlite3），MySQL驱动需要安装，可以选择用MySQL官方提供的[mysql-connector-python](https://github.com/mysql/mysql-connector-python)驱动，或者纯python实现的客户端[PyMySQL](https://github.com/PyMySQL/PyMySQL)等，这里我们以PyMySQL为例：
-```
+```python
 import pymysql
 conn = pymysql.connect(host='localhost', port=3306, user='root', password='password', db='world')
 cur = conn.cursor()
