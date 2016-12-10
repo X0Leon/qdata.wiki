@@ -1,7 +1,7 @@
 ## SQLAlchemy
 
 [SQLAlchemy](http://www.sqlalchemy.org/)是python社区知名的对象关系映射（ORM）库，即将面向对象的python程序与关系模型的数据库建立映射，这样可以免去直接用SQL语句来操作数据库。这里使用sqlalchemy+pymysql来建立连接引擎：
-```
+```python
 from sqlalchemy import create_engine,Table,Column,Integer,String,MetaData,ForeignKey
 db_engine=create_engine("mysql+pymysql://username:password@localhost:3306/test_db", echo=True)
 ```
@@ -13,7 +13,7 @@ db_engine=create_engine("mysql+pymysql://username:password@localhost:3306/test_d
 元数据就是描述数据的数据，`metadata=MetaData(engine)`，创建时绑定要连接引擎，当我们对这个metadata实例进行操作的时候就会直接连接到数据库。
 
 添加表结构
-```
+```python
 user=Table('user',metadata,
            Column('id',Integer,primary_key=True),
            Column('name',String(20)),
