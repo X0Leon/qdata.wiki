@@ -13,6 +13,7 @@ quant-data: 量化数据收集、清洗和存储等功能。
      * [[HDF5|hdf5]]
      * [[Linux|linux]]
      * [[Hadoop|hadoop]]
+     * [[pip & wheel|distribution]]
 3. [[用户文档-API|api]]
 
 LICENSE: MIT license.
