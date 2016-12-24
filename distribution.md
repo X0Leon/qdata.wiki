@@ -39,3 +39,7 @@ wheel是Python官方推荐的新一代Python项目发布格式，新版本的pip
 * 单安装文件，你是希望从源码文件夹下执行一系列命令编译安装一个Python项目，还是 直接通过一个文件安装呢？
 * 依赖处理，安装程序会帮你自动安装相关依赖的Python库。
 * 二进制发布格式，当项目包含需要编译生成的extension时，可以将编译好的.so/.dylib/.dll等动态链接库直接一并打包，实现“一次编译，到处运行”的效果，而不是每次都在终端重新编译生成。这点在大规模服务器上批量部署 Python程序项目非常重要。可惜的是，目前wheel仅在windows和mac os平台支持这个特性，Linux平台由于各种原因还不支持。
+
+### 上传至pypi
+
+上传至官方仓库，供别人下载使用：[上传至pypi的方法](https://packaging.python.org/distributing/#uploading-your-project-to-pypi)
